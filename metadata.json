@@ -1,0 +1,6 @@
+{
+  "name": "LITERA",
+  "description": "La suite editorial inteligente para autores modernos. Escribe, ilustra, maqueta y publica.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
