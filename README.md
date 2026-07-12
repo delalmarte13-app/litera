@@ -2,19 +2,19 @@
 
 Repositorio configurado para trabajar con **Google AI Studio** y modelos **Gemini**.
 
-## 🚀 Inicio Rápido
+## 🚀 Instalación y Configuración
 
-### 1. Instalación
+### 1️⃣ Instalar dependencias
 ```bash
 npm install
 ```
 
-### 2. Configuración
-El archivo `.env.local` ya está configurado con tu API Key de Google AI.
+### 2️⃣ Variables de entorno
+El archivo `.env.local` ya está configurado con tu API Key.
 
-### 3. Ejecutar
+### 3️⃣ Ejecutar
 
-**Prueba inicial:**
+**Prueba de conexión:**
 ```bash
 npm run dev
 ```
@@ -29,67 +29,82 @@ npm run chat
 ```
 litera/
 ├── src/
-│   ├── index.ts              # Script principal de prueba
-│   ├── cli.ts                # Chat interactivo
+│   ├── index.ts                # Prueba inicial
+│   ├── cli.ts                  # Chat interactivo
 │   ├── utils/
-│   │   └── aiClient.ts       # Cliente de Google AI
+│   │   └── aiClient.ts         # Cliente de Google AI
 │   └── services/
-│       └── chatService.ts    # Servicios de IA
-├── .env.local                # Variables de entorno
-├── .env.example              # Plantilla de variables
-├── package.json              # Dependencias
-├── tsconfig.json             # Configuración TypeScript
-└── .github/workflows/        # CI/CD
+│       └── chatService.ts      # Servicios de IA
+├── .env.local                  # API Key (protegida)
+├── .env.example                # Plantilla
+├── package.json                # Dependencias
+└── tsconfig.json               # Config TypeScript
 ```
 
-## 🎮 Comandos Disponibles
+## 📚 Comandos Disponibles
 
 | Comando | Descripción |
-|---------|-------------|
-| `npm run dev` | Prueba conexión con Google AI |
+|---------|----------|
+| `npm run dev` | Prueba conexión con IA |
 | `npm run chat` | Inicia chat interactivo |
 | `npm run build` | Compila TypeScript |
 | `npm start` | Ejecuta proyecto compilado |
 
-## 💬 Funcionalidades
-
-- ✅ Chat en tiempo real con Gemini
-- ✅ Resumen automático de textos
-- ✅ Traducción de idiomas
-- ✅ Utilidades de IA extensibles
-
-## 🧪 Chat Interactivo
+## 🎮 Usar Chat Interactivo
 
 ```bash
 npm run chat
 ```
 
-Ejemplo:
+**Ejemplo:**
 ```
-🤖 Litera - Chat con Google AI
-Escribe 'exit' para salir
+🤖 Litera - Chat con Google AI Studio
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Escribe 'salir' para terminar
 
 Tú: ¿Cuál es la capital de Francia?
-🤖 AI: La capital de Francia es París...
+
+⏳ Pensando...
+
+🤖 IA: La capital de Francia es París, una ciudad ...
+
+Tú: salir
+
+👋 ¡Hasta luego!
 ```
 
-## 📚 Documentación
+## 🧠 Funcionalidades
+
+- ✅ Chat en tiempo real con Gemini
+- ✅ Resumen automático de textos
+- ✅ Traducción a múltiples idiomas
+- ✅ Modelo Gemini 1.5 Flash (rápido y eficiente)
+
+## 📖 Documentación Oficial
 
 - [Google AI Studio](https://aistudio.google.com/)
-- [Generative AI SDK](https://github.com/google/generative-ai-js)
+- [Google Generative AI SDK](https://github.com/google/generative-ai-js)
+- [Documentación de Gemini](https://ai.google.dev/docs)
 
 ## ⚙️ GitHub Actions
 
-Workflow automático en `.github/workflows/google-ai-test.yml`
+El workflow está configurado en `.github/workflows/google-ai-test.yml`
 
-Para habilitar, añade secreto en **Settings → Secrets → Actions**:
-- Secreto: `GOOGLE_AI_API_KEY` = tu clave
+Para habilitar pruebas automáticas:
+1. Ve a **Settings** → **Secrets and variables** → **Actions**
+2. Añade nuevo secreto: `GOOGLE_AI_API_KEY`
 
 ## ⚠️ Importante
 
-- Nunca hagas commit de `.env.local`
-- Mantén tu API Key privada
-- Usa `.env.example` como referencia
+- ❌ **NUNCA** hagas commit del `.env.local`
+- 🔐 Mantén tu API Key privada
+- 📋 Usa `.env.example` como referencia
+
+## 🔧 Actualizado
+
+✅ Usando SDK oficial de Google  
+✅ Modelo Gemini 1.5 Flash  
+✅ Todo en español  
 
 ---
 

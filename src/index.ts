@@ -1,36 +1,35 @@
 import { GoogleGenerativeAI } from "@google/generative-ai";
 import dotenv from "dotenv";
 
-// Load environment variables
 dotenv.config({ path: ".env.local" });
 
 const apiKey = process.env.GOOGLE_AI_API_KEY;
-const model = process.env.GOOGLE_AI_MODEL || "gemini-pro";
+const modelo = process.env.GOOGLE_AI_MODEL || "gemini-1.5-flash";
 
 if (!apiKey) {
-  throw new Error("GOOGLE_AI_API_KEY is not set in environment variables");
+  throw new Error("GOOGLE_AI_API_KEY no está configurada en variables de entorno");
 }
 
 const client = new GoogleGenerativeAI(apiKey);
 
 async function main() {
   try {
-    console.log("🚀 Conectando con Google AI Studio...");
-    console.log(`📦 Modelo: ${model}`);
+    console.log("\n🚀 Conectando con Google AI Studio...");
+    console.log(`📦 Modelo: ${modelo}`);
 
-    const generativeModel = client.getGenerativeModel({ model });
+    const modeloGenerativo = client.getGenerativeModel({ model: modelo });
 
-    const prompt = "¿Cuál es tu nombre y para qué sirves?";
+    const pregunta = "¿Cuál es tu nombre y para qué sirves?";
 
-    console.log(`\n📝 Pregunta: ${prompt}`);
+    console.log(`\n📝 Pregunta: ${pregunta}`);
     console.log("⏳ Esperando respuesta...\n");
 
-    const result = await generativeModel.generateContent(prompt);
-    const response = result.response;
-    const text = response.text();
+    const resultado = await modeloGenerativo.generateContent(pregunta);
+    const respuesta = resultado.response;
+    const texto = respuesta.text();
 
     console.log("✅ Respuesta de AI Studio:");
-    console.log(text);
+    console.log(texto);
     console.log("\n🎉 ¡Conexión exitosa!");
 
   } catch (error) {

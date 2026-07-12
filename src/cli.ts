@@ -6,30 +6,37 @@ const rl = readline.createInterface({
   output: process.stdout,
 });
 
-async function startChat(): Promise<void> {
-  console.log("\n🤖 Litera - Chat con Google AI");
-  console.log("Escribe 'exit' para salir\n");
+async function iniciarChat(): Promise<void> {
+  console.log("\n🤖 Litera - Chat con Google AI Studio");
+  console.log("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
+  console.log("Escribe 'salir' para terminar\n");
 
-  const askQuestion = (): void => {
-    rl.question("Tú: ", async (input: string) => {
-      if (input.toLowerCase() === "exit") {
+  const hacerPregunta = (): void => {
+    rl.question("Tú: ", async (entrada: string) => {
+      if (entrada.toLowerCase() === "salir") {
         console.log("\n👋 ¡Hasta luego!");
         rl.close();
         return;
       }
 
-      try {
-        const response = await chat(input);
-        console.log(`\n🤖 AI: ${response}\n`);
-      } catch (error) {
-        console.error("Error:", error);
+      if (!entrada.trim()) {
+        hacerPregunta();
+        return;
       }
 
-      askQuestion();
+      try {
+        console.log("\n⏳ Pensando...");
+        const respuesta = await chat(entrada);
+        console.log(`\n🤖 IA: ${respuesta}\n`);
+      } catch (error) {
+        console.error("❌ Error:", error);
+      }
+
+      hacerPregunta();
     });
   };
 
-  askQuestion();
+  hacerPregunta();
 }
 
-startChat().catch(console.error);
+iniciarChat().catch(console.error);
